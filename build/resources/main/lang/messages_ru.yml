@@ -1,0 +1,61 @@
+# SPbeeslife — русский. Редактируйте копию в plugins/SPbeeslife/lang/
+
+command:
+  no-permission: "Нет прав."
+  reloaded: "SPbeeslife: config.yml перезагружен."
+
+tier:
+  wild: "Дикий мёд"
+  meadow: "Луговой мёд"
+  garden: "Садовый мёд"
+
+events:
+  calm_swarm: "Спокойный рой"
+  angry_swarm: "Буйный рой"
+  nectar_burst: "Всплеск нектара"
+
+item:
+  honey_bottle:
+    lore_flowers: "Разнообразие цветов: "
+    lore_crops: "Зрелые грядки рядом: "
+  honeycomb:
+    lore_apiary: "Пасека: "
+    lore_quality: "Качество: "
+
+gather:
+  gui:
+    title: "Сбор мёда"
+    title_suffix: " · большой улей"
+  event_prefix: "Событие улья: "
+  hint:
+    title: "Как собрать"
+    shift_each_bottle: "Shift + ЛКМ по каждой капле мёда."
+    shift_each_shears: "Shift + ЛКМ по каждой золотистой частичке сот."
+    line2: "Смола закрывает окно. Пустая съедает прогресс."
+    line3: "Погода, время и события меняют сложность и награду."
+  token:
+    bottle: "Капля мёда"
+    shears: "Частичка сот"
+    lore_shift: "Shift + ЛКМ → в рюкзак"
+  tar:
+    title: "Пчелиная смола"
+    lore: "Клик закроет окно и сбросит сбор."
+  sticky:
+    title: "Липкая капля"
+    lore: "Замедляет и мешает рукам."
+  empty_comb:
+    title: "Пустая сота"
+    lore: "Съедает 1 собранную каплю."
+  bossbar:
+    progress: "Прогресс: "
+  msg:
+    tar_fail: "Смола залипла на руках… Сбор с нуля."
+    sticky: "Липко… руки замедлились"
+    empty_comb: "Пустая сота съела часть прогресса"
+    hive_not_ready: "Улей больше не готов к сбору."
+    need_bottle: "Нужна хотя бы одна пустая бутылка."
+    harvested: "Собран "
+    quit_early: "Пчёлки подождут… Загляни снова, когда соберёшь всё до конца."
+  title:
+    success: "Урожай"
+    success_sub: "Пасека благодарит"

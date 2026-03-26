@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SPbeeslife — документация</title>
+  <meta name="description" content="SPbeeslife: расширение пчелиной и медовой механики для Paper / Purpur 1.21+. Команды, права, config.yml, примеры, устранение неполадок.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #0f0d08;
+      --bg-surface: #1a1610;
+      --bg-elevated: #252016;
+      --border: rgba(232, 185, 35, 0.12);
+      --text: #f4efe4;
+      --text-muted: #a89f8c;
+      --accent: #e8b923;
+      --accent-dim: rgba(232, 185, 35, 0.12);
+      --accent-soft: #f5d76e;
+      --warn: #ff9f43;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --font-sans: "Manrope", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+      --shadow: 0 24px 48px rgba(0, 0, 0, 0.5);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      font-size: 17px;
+      line-height: 1.65;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse 100% 70% at 50% -15%, rgba(232, 185, 35, 0.09), transparent 55%),
+        radial-gradient(ellipse 50% 40% at 100% 30%, rgba(180, 120, 40, 0.06), transparent),
+        var(--bg-deep);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 860px) minmax(0, 1fr);
+    }
+
+    .hero {
+      grid-column: 1 / -1;
+      padding: 3rem 1.5rem 2.5rem;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, var(--bg-surface) 0%, transparent 100%);
+    }
+    .hero-inner { max-width: 700px; margin: 0 auto; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-soft);
+      background: var(--accent-dim);
+      border: 1px solid rgba(232, 185, 35, 0.28);
+      margin-bottom: 1rem;
+    }
+    .hero h1 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(1.85rem, 4vw, 2.45rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    .hero p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    .shell {
+      grid-column: 2;
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: 2.5rem;
+      padding: 2rem 1.5rem 4rem;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .shell { grid-column: 1 / -1; grid-template-columns: 1fr; padding: 1.5rem 1rem 3rem; }
+    }
+
+    nav.toc {
+      position: sticky;
+      top: 1.25rem;
+      padding: 1.1rem 1rem;
+      border-radius: var(--radius);
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    @media (max-width: 920px) {
+      nav.toc { position: static; }
+    }
+    nav.toc strong {
+      display: block;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-bottom: 0.85rem;
+    }
+    nav.toc a {
+      display: block;
+      padding: 0.4rem 0.5rem;
+      margin: 0 -0.25rem;
+      border-radius: var(--radius-sm);
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      transition: color 0.15s, background 0.15s;
+    }
+    nav.toc a:hover {
+      color: var(--accent-soft);
+      background: var(--accent-dim);
+    }
+
+    main { min-width: 0; }
+
+    section {
+      margin-bottom: 2.75rem;
+      padding: 1.75rem 1.75rem 1.5rem;
+      border-radius: var(--radius);
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+    }
+    section h2 {
+      margin: 0 0 1.1rem;
+      font-size: 1.32rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+    section h2 .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--bg-deep);
+      background: linear-gradient(135deg, var(--accent), #c49212);
+    }
+    section h3 {
+      margin: 1.5rem 0 0.75rem;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--accent-soft);
+    }
+    section h4 {
+      margin: 1.25rem 0 0.5rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    section p { margin: 0 0 1rem; color: var(--text-muted); }
+    section p:last-child { margin-bottom: 0; }
+
+    ul, ol { margin: 0 0 1rem; padding-left: 1.35rem; color: var(--text-muted); }
+    li { margin-bottom: 0.45rem; }
+    li::marker { color: var(--accent); }
+
+    strong { color: var(--text); font-weight: 600; }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.86em;
+      padding: 0.15em 0.45em;
+      border-radius: 6px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: #ffe08a;
+    }
+
+    pre {
+      margin: 1rem 0 0;
+      padding: 1.1rem 1.2rem;
+      border-radius: var(--radius-sm);
+      background: #0c0a06;
+      border: 1px solid var(--border);
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      line-height: 1.55;
+      color: #d4c4a8;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.92rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+    th {
+      color: var(--text);
+      font-weight: 600;
+      background: var(--bg-elevated);
+    }
+    tr:last-child td { border-bottom: none; }
+
+    .note {
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-sm);
+      border-left: 3px solid var(--warn);
+      background: rgba(255, 159, 67, 0.08);
+      color: #e8c9a8;
+      font-size: 0.95rem;
+    }
+
+    .ok {
+      border-left-color: #5cb85c;
+      background: rgba(92, 184, 92, 0.08);
+      color: #b8d4b8;
+    }
+
+    footer {
+      grid-column: 1 / -1;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+    footer strong { color: var(--accent-soft); }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <header class="hero">
+      <div class="hero-inner">
+        <span class="badge">Paper / Purpur 1.21+ · Java 21 · Steepin, SteepStudio</span>
+        <h1>SPbeeslife</h1>
+        <p class="lang-switch" style="margin:0 0 0.75rem;font-size:0.95rem"><a href="WIKI.md">WIKI.md</a> · <a href="WIKI.ru.html">Русская версия (HTML)</a> · <a href="WIKI.ru.md">WIKI.ru.md</a></p>
+        <p>Documentation: honey tiers from the hive surroundings, PDC tags on bottles and combs, extra drink effects, gather GUI, and <code>config.yml</code>. Player text defaults to <strong>English</strong>; set <code>general.language: ru</code> or edit <code>plugins/SPbeeslife/lang/messages_*.yml</code>.</p>
+      </div>
+    </header>
+
+    <div class="shell">
+      <nav class="toc" aria-label="Содержание">
+        <strong>Содержание</strong>
+        <a href="#about">О плагине и совместимость</a>
+        <a href="#mechanics">Как это работает</a>
+        <a href="#vanilla">Ваниль и предметы</a>
+        <a href="#commands">Команды и права</a>
+        <a href="#install">Установка и обновление</a>
+        <a href="#config">Разбор config.yml</a>
+        <a href="#quality">Качество и эффекты</a>
+        <a href="#tiers-default">Сорта по умолчанию</a>
+        <a href="#examples">Примеры настройки</a>
+        <a href="#trouble">Устранение неполадок</a>
+      </nav>
+
+      <main>
+        <section id="about">
+          <h2><span class="num">1</span> О плагине и совместимость</h2>
+          <p><strong>SPbeeslife</strong> дополняет ванильную систему пчёл, ульев, гнёзд, мёда и сот на серверах с <strong>Paper</strong> или <strong>Purpur</strong> версии <strong>1.21+</strong>. Сервер должен работать на <strong>Java 21</strong>.</p>
+          <p>With <code>harvest.gather-gui</code> disabled, the plugin hooks vanilla honey bottle and shear events and enriches drops. With the GUI <strong>enabled</strong>, a full hive opens a <strong>54-slot mini-game</strong> instead of instant vanilla harvest; rewards still use plugin tagging after success.</p>
+          <div class="note ok">
+            <strong>Fork:</strong> Ядро с API Paper (например Purpur) обязательно: используются события Bukkit/Paper (<code>PlayerHarvestBlockEvent</code>, <code>PlayerShearBlockEvent</code>) и компоненты Adventure из поставки Paper.
+          </div>
+        </section>
+
+        <section id="mechanics">
+          <h2><span class="num">2</span> Как это работает</h2>
+          <h3>Сбор мёда бутылкой</h3>
+          <ol>
+            <li>Игрок собирает мёд с блока <strong>улей</strong> или <strong>пчелиное гнездо</strong> стеклянной бутылкой, как в ваниле (уровень мёда 5, при необходимости костёр под блоком и т.д.).</li>
+            <li>Если в конфиге включено <code>harvest.enabled</code>, плагин в момент события считает окружение <strong>вокруг этого блока улья/гнезда</strong> (не вокруг игрока).</li>
+            <li>В заданном параллелепипеде перебираются блоки с шагом 1. Считается, сколько <strong>различных типов цветов</strong> встречается: учитываются материалы из тега <code>FLOWERS</code> (каждый вид цветка один раз в множество).</li>
+            <li>Дополнительно могут учитываться <strong>полностью созревшие культуры</strong> из тега <code>CROPS</code> (для бонуса к «качеству», см. раздел про качество).</li>
+            <li>По числу уникальных видов цветов выбирается <strong>сорт</strong> из списка <code>harvest.tiers</code> (попадание в диапазон <code>min-unique-flowers</code> … <code>max-unique-flowers</code>).</li>
+            <li>Каждая <strong>бутылка мёда</strong> из выдачи события получает: отображаемое имя сорта, описание (lore), а также скрытые данные в <strong>PersistentDataContainer</strong> (ключи плагина).</li>
+            <li>Если включено <code>show-action-bar</code>, игрок видит короткую строку над хотбаром о собранном сорте.</li>
+          </ol>
+
+          <h3>Gather GUI mini-game</h3>
+          <p>When <code>harvest.gather-gui.enabled: true</code>, instant vanilla harvest from a full hive is <strong>cancelled</strong> and a <strong>large chest</strong> (54 slots) opens. Move drops with <strong>Shift + left-click</strong>. Tar, sticky drops, and empty combs are <strong>shuffled</strong> into random slots (hint slot reserved). Weather, time of day, and hive events tweak difficulty and rewards. Strings are localized via <code>general.language</code> and <code>lang/messages_*.yml</code>.</p>
+
+          <h3>Сбор сот ножницами</h3>
+          <p>При снятии сот с улья/гнезда ножницами плагин снова сканирует окружение и помечает выпавшие <strong>соты</strong> (лор с сортом и отображаемым «качеством» в процентах). Эти данные заложены для будущих механик (крафт, торговля); текущая версия плагина не меняет ванильное использование сот по умолчанию.</p>
+
+          <h3>Употребление мёда</h3>
+          <p>Ванильный эффект мёда при питье сохраняется. Если бутылка была помечена плагином, <strong>дополнительно</strong> накладываются настроенные для сорта эффекты регенерации и при необходимости насыщения. Длительность дополнительных эффектов <strong>масштабируется</strong> от вычисленного качества (см. ниже).</p>
+        </section>
+
+        <section id="vanilla">
+          <h2><span class="num">3</span> Ваниль и предметы без тегов</h2>
+          <ul>
+            <li>Мёд, полученный <strong>до установки</strong> плагина, из креатива без прохождения события сбора, или при <code>harvest.enabled: false</code>, <strong>не содержит</strong> данных SPbeeslife — пьётся как обычный ванильный мёд, без дополнительных эффектов от плагина.</li>
+            <li>Ванильные правила злости пчёл, костра, уровня мёда и т.д. плагин <strong>не отменяет</strong> — настраиваются только ваши бонусы поверх успешного сбора.</li>
+          </ul>
+        </section>
+
+        <section id="commands">
+          <h2><span class="num">4</span> Команды и права</h2>
+          <table>
+            <thead>
+              <tr><th>Команда</th><th>Описание</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>/spbeeslife reload</code><br><code>/spbees reload</code></td>
+                <td>Перечитать <code>config.yml</code> с диска без перезапуска сервера. Короткий алиас настраивается в <code>plugin.yml</code> как <code>spbees</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+          <table>
+            <thead>
+              <tr><th>Право</th><th>Назначение</th><th>По умолчанию</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>spbeeslife.admin.reload</code></td>
+                <td>Разрешает выполнять <code>reload</code></td>
+                <td>только операторы (<code>op</code>)</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>Игрокам без этого права команда перезагрузки недоступна; остальная механика сбора мёда не требует отдельных прав.</p>
+        </section>
+
+        <section id="install">
+          <h2><span class="num">5</span> Установка и обновление</h2>
+          <ol>
+            <li>Соберите jar командой <code>gradlew.bat jar</code> (или возьмите готовый артефакт).</li>
+            <li>Поместите файл в каталог <code>plugins</code> сервера.</li>
+            <li>Запустите сервер. При первом старте появится <code>plugins/SPbeeslife/config.yml</code> с значениями по умолчанию.</li>
+            <li>При изменении конфигурации выполните <code>/spbeeslife reload</code> или перезапустите сервер.</li>
+            <li>При <strong>обновлении</strong> jar сравните новый пример <code>config.yml</code> из исходников или из jar: в уже существующем файле на сервере новые ключи не появятся автоматически — при необходимости добавьте их вручную.</li>
+          </ol>
+        </section>
+
+        <section id="config">
+          <h2><span class="num">6</span> Полный разбор <code>config.yml</code></h2>
+
+          <h3>Секция <code>general</code></h3>
+          <table>
+            <thead>
+              <tr><th>Параметр</th><th>Тип</th><th>Описание</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>debug</code></td>
+                <td>логический</td>
+                <td>При <code>true</code> в консоль пишется строка о каждом сборе мёда бутылкой: ник игрока, число уникальных видов цветов, число зрелых культур в зоне, идентификатор сорта (<code>id</code> из tiers).</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>Секция <code>harvest</code></h3>
+          <table>
+            <thead>
+              <tr><th>Параметр</th><th>Описание</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>enabled</code></td>
+                <td>Включает или полностью отключает обработку сбора: теги на бутылках/сотах, action bar, доп. эффекты при питье помеченного мёда.</td>
+              </tr>
+              <tr>
+                <td><code>show-action-bar</code></td>
+                <td>Показывать ли сообщение над хотбаром при успешном сборе мёда <strong>бутылкой</strong>.</td>
+              </tr>
+              <tr>
+                <td><code>scan.horizontal-radius</code></td>
+                <td>Горизонтальный радиус от блока улья/гнезда (в блоках, включая границы). В коде ограничен диапазоном <strong>1–16</strong>; значения вне диапазона приводятся к ближайшему допустимому.</td>
+              </tr>
+              <tr>
+                <td><code>scan.vertical-half-height</code></td>
+                <td>Половина высоты по вертикали: проверяются уровни от <code>Y − значение</code> до <code>Y + значение</code> относительно блока улья. Ограничение в коде: <strong>1–8</strong>.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h4><code>harvest.crop-bonus</code></h4>
+          <table>
+            <thead>
+              <tr><th>Параметр</th><th>Описание</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>enabled</code></td>
+                <td>Включить учёт зрелых культур при расчёте качества.</td>
+              </tr>
+              <tr>
+                <td><code>points-per-mature-crop</code></td>
+                <td>Сколько прибавить к качеству за <strong>каждый</strong> блок культуры в зоне, у которого достигнут максимальный возраст (<code>Ageable</code>).</td>
+              </tr>
+              <tr>
+                <td><code>max-bonus</code></td>
+                <td>Верхняя граница суммарного бонуса от всех таких блоков в одном сканировании (чтобы гигантские поля не разгоняли качество бесконечно).</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h4><code>harvest.tiers</code></h4>
+          <p>Список сортов мёда. Порядок в файле может быть любым: при загрузке сорта сортируются по возрастанию <code>min-unique-flowers</code>. Для каждого игрока выбирается <strong>первый подходящий</strong> диапазон по фактическому числу уникальных видов цветов.</p>
+          <table>
+            <thead>
+              <tr><th>Поле</th><th>Описание</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>id</code></td>
+                <td>Внутренний строковый идентификатор, сохраняется в PDC предмета.</td>
+              </tr>
+              <tr>
+                <td><code>min-unique-flowers</code> / <code>max-unique-flowers</code></td>
+                <td>Диапазон включительно по числу <strong>уникальных</strong> материалов цветов в зоне (не число блоков цветов).</td>
+              </tr>
+              <tr>
+                <td><code>name</code></td>
+                <td>Текст отображаемого имени бутылки мёда (без цветовых кодов <code>§</code>).</td>
+              </tr>
+              <tr>
+                <td><code>name-color</code></td>
+                <td>Имя цвета из набора Adventure <code>NamedTextColor</code>, например <code>GRAY</code>, <code>YELLOW</code>, <code>GOLD</code>, <code>DARK_AQUA</code>. Неверное значение даёт запасной <code>YELLOW</code>.</td>
+              </tr>
+              <tr>
+                <td><code>drink-regen-ticks</code></td>
+                <td>Базовая длительность дополнительной <strong>регенерации</strong> в тиках (20 тиков ≈ 1 секунда). <code>0</code> — не накладывать этот эффект.</td>
+              </tr>
+              <tr>
+                <td><code>drink-regen-amplifier</code></td>
+                <td>Усиление регенерации (0 = уровень I в терминах зелий, см. документацию Bukkit <code>PotionEffect</code>).</td>
+              </tr>
+              <tr>
+                <td><code>drink-saturation-amplifier</code></td>
+                <td><strong>−1</strong> — не накладывать насыщение. <strong>0</strong> и выше — эффект насыщения с соответствующим усилением (как в API эффектов).</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="note">
+            Если список <code>tiers</code> пуст или отсутствует в конфиге, плагин подставляет встроенный набор из трёх сортов (дикий / луговой / садовый), эквивалентный примеру в поставляемом <code>config.yml</code>.
+          </div>
+
+          <h4>Пример фрагмента (как в репозитории)</h4>
+          <pre>harvest:
+  enabled: true
+  show-action-bar: true
+  scan:
+    horizontal-radius: 6
+    vertical-half-height: 3
+  crop-bonus:
+    enabled: true
+    points-per-mature-crop: 0.02
+    max-bonus: 0.15
+  tiers:
+    - id: wild
+      min-unique-flowers: 0
+      max-unique-flowers: 2
+      name: "Дикий мёд"
+      name-color: GRAY
+      drink-regen-ticks: 0
+      drink-regen-amplifier: 0
+      drink-saturation-amplifier: -1</pre>
+        </section>
+
+        <section id="quality">
+          <h2><span class="num">7</span> Качество и дополнительные эффекты</h2>
+          <p><strong>Качество</strong> — число от 0 до 1, сохраняется в PDC бутылки и влияет на длительность дополнительных эффектов при питье.</p>
+          <ul>
+            <li>База: <code>min(1, уникальные_виды_цветов / 10)</code>.</li>
+            <li>Если включён <code>crop-bonus</code>, к базе добавляется <code>min(max-bonus, зрелые_культуры × points-per-mature-crop)</code>, затем снова ограничение сверху единицей.</li>
+          </ul>
+          <p>Множитель длительности для регенерации и насыщения: <code>0,35 + 0,65 × качество</code> (качество обрезается до диапазона [0; 1]). Итоговая длительность в тиках не меньше 1, если базовая длительность сорта больше нуля.</p>
+          <p>Ключи в данных предмета (пространство имён плагина, для справки администраторам и разработчикам): <code>honey_tier</code> (строка), <code>honey_quality</code> (вещественное число).</p>
+        </section>
+
+        <section id="tiers-default">
+          <h2><span class="num">8</span> Сорта по умолчанию в поставке</h2>
+          <table>
+            <thead>
+              <tr><th>id</th><th>Уникальных цветов</th><th>Имя</th><th>Реген при питье</th><th>Насыщение</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>wild</code></td>
+                <td>0–2</td>
+                <td>Дикий мёд</td>
+                <td>нет (0 тиков)</td>
+                <td>выкл (−1)</td>
+              </tr>
+              <tr>
+                <td><code>meadow</code></td>
+                <td>3–5</td>
+                <td>Луговой мёд</td>
+                <td>40 тиков (база), усиление 0</td>
+                <td>выкл (−1)</td>
+              </tr>
+              <tr>
+                <td><code>garden</code></td>
+                <td>6–999</td>
+                <td>Садовый мёд</td>
+                <td>100 тиков (база), усиление 0</td>
+                <td>вкл, усиление 0 (уровень I)</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="examples">
+          <h2><span class="num">9</span> Примеры настройки под сервер</h2>
+          <ul>
+            <li><strong>Сильнее поощрять клумбы:</strong> сузьте диапазоны низких сортов и поднимите нижнюю границу «садового» мёда, например потребуйте 8 уникальных видов цветов для лучшего тира.</li>
+            <li><strong>Только эстетика цветов, без ферм:</strong> установите <code>crop-bonus.enabled: false</code> — качество не будет расти от пшениц и моркови рядом с ульем.</li>
+            <li><strong>Большие пасеки в одном чанке:</strong> осторожно увеличивайте <code>horizontal-radius</code>: объём проверяемых блоков растёт примерно как куб стороны <code>2 × radius + 1</code> по X и Z и <code>2 × vertical-half-height + 1</code> по Y. При лагах уменьшите радиусы.</li>
+            <li><strong>Мягкий PvE:</strong> увеличьте <code>drink-regen-ticks</code> у среднего сорта, чтобы мёд был заметной альтернативой зельям в выживании.</li>
+          </ul>
+        </section>
+
+        <section id="trouble">
+          <h2><span class="num">10</span> Устранение неполадок</h2>
+          <table>
+            <thead>
+              <tr><th>Симптом</th><th>Возможные причины и действия</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Плагин не загружается</td>
+                <td>Неверное ядро (нужен Paper/Purpur 1.21+) или Java ниже 21. Проверьте лог старта и версию JRE.</td>
+              </tr>
+              <tr>
+                <td><code>/spbeeslife reload</code> не срабатывает</td>
+                <td>Нет права <code>spbeeslife.admin.reload</code>; опечатка в команде; проверьте, что в <code>plugin.yml</code> объявлена команда <code>spbeeslife</code>.</td>
+              </tr>
+              <tr>
+                <td>Мёд собирается, но без имени сорта</td>
+                <td><code>harvest.enabled: false</code>; конфликт другого плагина, отменяющего событие сбора раньше; смотрите отладочный лог при <code>general.debug: true</code>.</td>
+              </tr>
+              <tr>
+                <td>Пью мёд — нет бонусов от плагина</td>
+                <td>Бутылка без тегов (старый мёд, креатив, сбор при выключенном harvest). Сорт <code>wild</code> по умолчанию не даёт регенерации.</td>
+              </tr>
+              <tr>
+                <td>Всегда «дикий» сорт</td>
+                <td>Вокруг улья мало разных видов цветов; увеличьте клумбу или радиус <code>scan</code>, если цветы стоят дальше.</td>
+              </tr>
+              <tr>
+                <td>Краткие лаги при сборе</td>
+                <td>Слишком большой радиус сканирования на слабом железе — уменьшите <code>horizontal-radius</code> и <code>vertical-half-height</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="note">Файл <code>WIKI.md</code> в репозитории дублирует ключевые разделы в кратком виде; эта HTML-страница — развёрнутая справка на русском языке.</p>
+        </section>
+      </main>
+    </div>
+
+    <footer>
+      <p><strong>SPbeeslife</strong> · документация · Steepin, SteepStudio · MIT License</p>
+    </footer>
+  </div>
+</body>
+</html>

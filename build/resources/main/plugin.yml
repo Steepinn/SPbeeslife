@@ -1,0 +1,14 @@
+name: SPbeeslife
+version: '1.2.0'
+main: ru.spbeeslife.SPBeeslifePlugin
+api-version: '1.21'
+description: Bee & honey mechanics for Paper / Purpur 1.21+
+commands:
+  spbeeslife:
+    description: SPbeeslife admin commands
+    usage: /spbeeslife reload
+    aliases: [spbees]
+permissions:
+  spbeeslife.admin.reload:
+    description: Reload config.yml
+    default: op

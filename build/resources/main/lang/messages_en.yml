@@ -1,0 +1,61 @@
+# SPbeeslife — English (default). Copy to plugins/SPbeeslife/lang/ and edit safely.
+
+command:
+  no-permission: "No permission."
+  reloaded: "SPbeeslife: config.yml reloaded."
+
+tier:
+  wild: "Wild honey"
+  meadow: "Meadow honey"
+  garden: "Garden honey"
+
+events:
+  calm_swarm: "Calm swarm"
+  angry_swarm: "Angry swarm"
+  nectar_burst: "Nectar burst"
+
+item:
+  honey_bottle:
+    lore_flowers: "Flower variety: "
+    lore_crops: "Mature crops nearby: "
+  honeycomb:
+    lore_apiary: "Apiary: "
+    lore_quality: "Quality: "
+
+gather:
+  gui:
+    title: "Honey harvest"
+    title_suffix: " · large hive"
+  event_prefix: "Hive event: "
+  hint:
+    title: "How to gather"
+    shift_each_bottle: "Shift + left-click each honey drop."
+    shift_each_shears: "Shift + left-click each golden comb bit."
+    line2: "Tar closes the window. Empty comb eats progress."
+    line3: "Weather, time and events change difficulty and rewards."
+  token:
+    bottle: "Honey drop"
+    shears: "Comb bit"
+    lore_shift: "Shift + left-click → inventory"
+  tar:
+    title: "Bee tar"
+    lore: "Clicking closes the window and resets gathering."
+  sticky:
+    title: "Sticky drop"
+    lore: "Slows you down and gets in the way."
+  empty_comb:
+    title: "Empty comb"
+    lore: "Eats 1 gathered drop."
+  bossbar:
+    progress: "Progress: "
+  msg:
+    tar_fail: "Tar stuck to your hands… Start gathering again."
+    sticky: "Sticky… hands slowed down"
+    empty_comb: "Empty comb ate part of your progress"
+    hive_not_ready: "The hive is no longer ready to harvest."
+    need_bottle: "You need at least one glass bottle."
+    harvested: "Harvested "
+    quit_early: "The bees will wait… Come back when you finish gathering everything."
+  title:
+    success: "Harvest"
+    success_sub: "The hive thanks you"

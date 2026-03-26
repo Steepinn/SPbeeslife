@@ -1,0 +1,95 @@
+# Default language for all player-visible strings (also reloads lang files).
+# Allowed: en, ru. Edit plugins/SPbeeslife/lang/messages_<lang>.yml to customize text.
+general:
+  language: en
+  debug: false
+
+harvest:
+  enabled: true
+  show-action-bar: true
+
+  # Gather GUI is always a large chest (54 slots); drops and hazards are shuffled.
+  gather-gui:
+    enabled: true
+    bottle-tokens: 7
+    honeycomb-tokens: 9
+    honeycomb-reward-amount: 3
+    decoy-count: 2
+    shuffle-token-slots: true
+    boss-bar-progress: true
+
+  # Difficulty / rewards scale with time of day and weather.
+  dynamic-conditions:
+    enabled: true
+    night:
+      token-delta: 1
+      decoy-delta: 1
+      reward-multiplier: 1.08
+    rain:
+      token-delta: 1
+      decoy-delta: 1
+      reward-multiplier: 1.08
+    storm:
+      token-delta: 2
+      decoy-delta: 2
+      reward-multiplier: 1.15
+
+  # Random hive events when the GUI opens. Omit "display" to use lang/messages_*.yml.
+  events:
+    enabled: true
+    trigger-chance: 0.35
+    types:
+      calm_swarm:
+        weight: 4
+        token-delta: -1
+        decoy-delta: -1
+        reward-multiplier: 0.98
+      angry_swarm:
+        weight: 3
+        token-delta: 2
+        decoy-delta: 2
+        reward-multiplier: 1.20
+      nectar_burst:
+        weight: 2
+        token-delta: 1
+        decoy-delta: 0
+        reward-multiplier: 1.15
+
+  hazards:
+    enabled: true
+    sticky-count: 1
+    empty-comb-count: 1
+    empty-comb-token-penalty: 1
+
+  scan:
+    horizontal-radius: 6
+    vertical-half-height: 3
+
+  crop-bonus:
+    enabled: true
+    points-per-mature-crop: 0.02
+    max-bonus: 0.15
+
+  # Tier display names come from lang files unless you set optional "name" per tier.
+  tiers:
+    - id: wild
+      min-unique-flowers: 0
+      max-unique-flowers: 2
+      name-color: GRAY
+      drink-regen-ticks: 0
+      drink-regen-amplifier: 0
+      drink-saturation-amplifier: -1
+    - id: meadow
+      min-unique-flowers: 3
+      max-unique-flowers: 5
+      name-color: YELLOW
+      drink-regen-ticks: 40
+      drink-regen-amplifier: 0
+      drink-saturation-amplifier: -1
+    - id: garden
+      min-unique-flowers: 6
+      max-unique-flowers: 999
+      name-color: GOLD
+      drink-regen-ticks: 100
+      drink-regen-amplifier: 0
+      drink-saturation-amplifier: 0
